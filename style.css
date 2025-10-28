@@ -1,0 +1,66 @@
+body {
+    background-color: #b94242 !important; /* Çok açık bir gri tonu */
+}
+/* Ortak stil */
+.action-btn {
+  position: relative;
+  overflow: visible; /* Uçan simgeler dışarı taşabilsin */
+  transition: all 0.3s ease;
+}
+
+/* Buton içi simge geçişi */
+.action-btn i {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Hover veya tıklama efekti */
+.action-btn.clicked i {
+  transform: scale(1.2);
+}
+
+/* Uçan simge animasyonu */
+@keyframes floatIcon {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-30px) scale(1.2);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-60px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100px) scale(0.8);
+  }
+}
+
+.floating-icon {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  animation: floatIcon 1s ease forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+/* Uçan ikon animasyonu */
+.floating-icon {
+  position: absolute;
+  font-size: 20px;
+  animation: float-up 1s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-30px) scale(1.5); opacity: 0.8; }
+  100% { transform: translateY(-60px) scale(0.5); opacity: 0; }
+}
+
+/* Post içindeki butonlar relative olmalı */
+.action-btn { position: relative; overflow: hidden; }
